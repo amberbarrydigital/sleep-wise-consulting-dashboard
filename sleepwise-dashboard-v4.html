@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sleep Wise — Monthly Metrics Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#1a2639;--teal:#2a7f78;--teal-lt:#e6f4f3;
+  --gold:#c9a84c;--gold-lt:#faf5e9;
+  --coral:#c95f5f;--coral-lt:#fdf0f0;
+  --slate:#4a5568;--muted:#8a96a8;--rule:#e2e8f0;
+  --bg:#f4f6f9;--white:#ffffff;--radius:10px;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--navy);font-size:14px;line-height:1.6}
+
+/* HEADER */
+.header{background:var(--navy);padding:2.5rem 3rem 2rem;position:relative;overflow:hidden}
+.header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.header-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.header-title{font-family:'DM Serif Display',serif;font-size:2rem;color:white;font-weight:400}
+.header-sub{font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px}
+.header-badge{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:6px;padding:8px 16px;text-align:right}
+.header-badge .label{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.4)}
+.header-badge .val{font-size:13px;color:rgba(255,255,255,0.85);font-weight:500}
+
+/* LAYOUT */
+.body{max-width:1100px;margin:0 auto;padding:2.5rem 2rem 5rem}
+.section{margin-bottom:3rem}
+.section-head{display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid var(--rule);padding-bottom:0.6rem;margin-bottom:1.5rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:1.25rem;font-weight:400}
+.section-tag{font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted)}
+
+/* KPI CARDS */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.5rem}
+.kpi{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);padding:1.1rem 1.25rem}
+.kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:6px}
+.kpi-value{font-size:2rem;font-weight:600;line-height:1;color:var(--navy)}
+.kpi-value.teal{color:var(--teal)}
+.kpi-value.gold{color:var(--gold)}
+.kpi-value.coral{color:var(--coral)}
+.kpi-sub{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* CHART CARDS */
+.chart-card{background:var(--white);border:1px solid var(--rule);border-radius:var(--radius);padding:1.5rem 1.75rem;margin-bottom:1.25rem}
+.chart-title{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.07em;color:var(--slate);margin-bottom:1.25rem}
+.chart-wrap{position:relative;width:100%;height:240px}
+.chart-wrap.lg{height:280px}
+.chart-wrap.xl{height:300px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.note{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,0.35);font-size:11px;text-align:center;padding:1.25rem}
+.footer strong{color:rgba(255,255,255,0.6)}
+
+@media(max-width:680px){
+  .two-col{grid-template-columns:1fr}
+  .header{padding:2rem 1.5rem 1.75rem}
+  .body{padding:1.5rem 1rem 4rem}
+  .header-title{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div class="header-title">Sleep Wise Consulting</div>
+      <div class="header-sub">Monthly Metrics Dashboard &nbsp;·&nbsp; January – May 2026 &nbsp;·&nbsp; June added at month-end</div>
+    </div>
+    <div class="header-badge">
+      <div class="label">Last updated</div>
+      <div class="val">June 16, 2026</div>
+      <div class="label" style="margin-top:6px">Source</div>
+      <div class="val">Ontraport #222223</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+
+  <!-- ── SECTION 1: REM MEMBERSHIP ── -->
+  <div class="section">
+    <div class="section-head">
+      <h2 class="section-title">REM Membership</h2>
+      <span class="section-tag">Current snapshot · June 16, 2026</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Monthly paid members</div>
+        <div class="kpi-value teal">199</div>
+        <div class="kpi-sub">Active open orders</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Trial members</div>
+        <div class="kpi-value">140</div>
+        <div class="kpi-sub">Group 329</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">6-month with package</div>
+        <div class="kpi-value">7</div>
+        <div class="kpi-sub">Bundled access</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Former members</div>
+        <div class="kpi-value coral">195</div>
+        <div class="kpi-sub">Cumulative all time</div>
+      </div>
+    </div>
+
+    <!-- REM Revenue -->
+    <div class="chart-card">
+      <div class="chart-title">REM revenue — monthly collected (Jan – May)</div>
+      <div class="chart-wrap xl"><canvas id="remRevenueChart"></canvas></div>
+    </div>
+    <p class="note">All paid REM product purchases including monthly, quarterly, and annual plans, member calls, and add-ons. Excludes $0 transactions. June added at month-end.</p>
+
+    <!-- Join rate + Cancellations -->
+    <div class="two-col" style="margin-top:1.25rem">
+      <div class="chart-card">
+        <div class="chart-title">New paid signups per month — join count (Jan – May)</div>
+        <div class="chart-wrap"><canvas id="remJoinChart"></canvas></div>
+        <p class="note">New REM open orders by signup date. Note: cancelled members are removed from open orders, so actual new signups each month were likely higher than shown.</p>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Cancellations per month — churn rate (Jan – May)</div>
+        <div class="chart-wrap"><canvas id="remChurnChart"></canvas></div>
+        <p class="note">Churn rate = cancellations ÷ 199 current paid members. Source: Ontraport dashboard metrics (Former REM Member field changes).</p>
+      </div>
+    </div>
+
+    <!-- Retention note -->
+    <div style="background:var(--teal-lt);border-left:3px solid var(--teal);border-radius:0 var(--radius) var(--radius) 0;padding:0.85rem 1rem;font-size:13px;color:var(--slate);line-height:1.55">
+      <strong style="color:var(--navy)">On retention rate:</strong> A true month-over-month retention rate requires a paid member snapshot at the start and end of each month. Formula: (end of month paid − new joins that month) ÷ start of month paid × 100. Starting July 2026, this will be tracked with each monthly pull and added to the dashboard.
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: NEW PACKAGE CLIENTS ── -->
+  <div class="section">
+    <div class="section-head">
+      <h2 class="section-title">New Package Clients</h2>
+      <span class="section-tag">Client records created with "package" in service description · Jan – May</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">January</div><div class="kpi-value">184</div></div>
+      <div class="kpi"><div class="kpi-label">February</div><div class="kpi-value">144</div></div>
+      <div class="kpi"><div class="kpi-label">March</div><div class="kpi-value">117</div></div>
+      <div class="kpi"><div class="kpi-label">April</div><div class="kpi-value">143</div></div>
+      <div class="kpi"><div class="kpi-label">May</div><div class="kpi-value">149</div></div>
+      <div class="kpi"><div class="kpi-label">June MTD</div><div class="kpi-value gold">57</div><div class="kpi-sub">Added at month-end</div></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">New package clients per month — Jan through May</div>
+      <div class="chart-wrap lg"><canvas id="packageChart"></canvas></div>
+    </div>
+    <p class="note">Source: Client records (objectID 10000), service description search "package", date added within month. Includes all records created that month regardless of current close-out status.</p>
+  </div>
+
+  <!-- ── SECTION 3: EVALUATION CALLS ── -->
+  <div class="section">
+    <div class="section-head">
+      <h2 class="section-title">Evaluation Calls Completed</h2>
+      <span class="section-tag">Excludes cancelled and no-show · Jan – May</span>
+    </div>
+
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-label">January</div><div class="kpi-value">612</div></div>
+      <div class="kpi"><div class="kpi-label">February</div><div class="kpi-value">354</div></div>
+      <div class="kpi"><div class="kpi-label">March</div><div class="kpi-value">368</div></div>
+      <div class="kpi"><div class="kpi-label">April</div><div class="kpi-value">386</div></div>
+      <div class="kpi"><div class="kpi-label">May</div><div class="kpi-value">321</div></div>
+      <div class="kpi"><div class="kpi-label">June MTD</div><div class="kpi-value gold">190</div><div class="kpi-sub">Added at month-end</div></div>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-title">Completed evaluation calls per month — Jan through May</div>
+      <div class="chart-wrap xl"><canvas id="evalChart"></canvas></div>
+    </div>
+    <p class="note">Source: Acuity Appointments (objectID 10001). Appointment type IDs: 10697039, 47675404, 13490375, 24924778. Excludes records where Cancelled / No Show field is populated.</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <strong>Sleep Wise Consulting</strong> &nbsp;·&nbsp; Monthly Metrics Dashboard &nbsp;·&nbsp; Generated June 16, 2026 &nbsp;·&nbsp; Data from Ontraport account #222223
+</div>
+
+<script>
+const MONTHS = ['Jan','Feb','Mar','Apr','May'];
+const TEAL = '#2a7f78', GOLD = '#c9a84c', CORAL = '#c95f5f';
+
+const xAxis = {
+  ticks:{font:{size:12,family:'DM Sans'},color:'#8a96a8'},
+  grid:{display:false},
+  border:{color:'#e2e8f0'}
+};
+
+function yAxis(opts){
+  return {
+    min: opts?.min || 0,
+    ticks:{
+      font:{size:11,family:'DM Sans'},
+      color:'#8a96a8',
+      callback: opts?.dollar ? v=>'$'+v.toLocaleString() : opts?.pct ? v=>v+'%' : undefined
+    },
+    grid:{color:'rgba(0,0,0,0.05)'},
+    border:{display:false}
+  };
+}
+
+const base = {responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}};
+
+// REM REVENUE
+new Chart(document.getElementById('remRevenueChart'),{
+  type:'line',
+  data:{
+    labels:MONTHS,
+    datasets:[{
+      data:[5619,6871,7235,9131,7347],
+      borderColor:TEAL,
+      backgroundColor:'rgba(42,127,120,0.07)',
+      borderWidth:2.5,
+      pointBackgroundColor:[TEAL,TEAL,TEAL,GOLD,TEAL],
+      pointBorderColor:'#fff',
+      pointBorderWidth:2,
+      pointRadius:7,
+      pointHoverRadius:9,
+      tension:0.35,
+      fill:true
+    }]
+  },
+  options:{
+    ...base,
+    plugins:{...base.plugins,tooltip:{callbacks:{label:c=>' $'+c.parsed.y.toLocaleString()}}},
+    scales:{x:xAxis, y:yAxis({dollar:true})}
+  }
+});
+
+// JOIN COUNT
+new Chart(document.getElementById('remJoinChart'),{
+  type:'bar',
+  data:{
+    labels:MONTHS,
+    datasets:[{data:[10,12,6,12,16],backgroundColor:TEAL,borderRadius:5,borderSkipped:false}]
+  },
+  options:{
+    ...base,
+    plugins:{...base.plugins,tooltip:{callbacks:{label:c=>' '+c.parsed.y+' new signups'}}},
+    scales:{x:xAxis, y:yAxis()}
+  }
+});
+
+// CANCELLATIONS + CHURN RATE
+// Churn rate = cancellations / 199 paid members (current baseline)
+const cancellations = [21,14,25,15,14];
+const churnRates = cancellations.map(c => parseFloat((c/199*100).toFixed(1)));
+
+new Chart(document.getElementById('remChurnChart'),{
+  type:'bar',
+  data:{
+    labels:MONTHS,
+    datasets:[
+      {
+        label:'Cancellations',
+        data:cancellations,
+        backgroundColor:CORAL,
+        borderRadius:5,
+        borderSkipped:false,
+        yAxisID:'y'
+      },
+      {
+        label:'Churn rate',
+        data:churnRates,
+        type:'line',
+        borderColor:'rgba(201,95,95,0.5)',
+        backgroundColor:'transparent',
+        borderWidth:2,
+        borderDash:[4,3],
+        pointBackgroundColor:CORAL,
+        pointBorderColor:'#fff',
+        pointBorderWidth:2,
+        pointRadius:5,
+        tension:0.35,
+        yAxisID:'y2'
+      }
+    ]
+  },
+  options:{
+    ...base,
+    plugins:{
+      legend:{
+        display:true,
+        position:'top',
+        align:'end',
+        labels:{font:{size:11,family:'DM Sans'},color:'#4a5568',boxWidth:10,boxHeight:10,padding:12}
+      },
+      tooltip:{
+        callbacks:{
+          label:ctx => ctx.datasetIndex === 0
+            ? ' '+ctx.parsed.y+' cancellations'
+            : ' '+ctx.parsed.y+'% churn rate'
+        }
+      }
+    },
+    scales:{
+      x:xAxis,
+      y:{...yAxis(),position:'left'},
+      y2:{
+        position:'right',
+        min:0,
+        ticks:{font:{size:11,family:'DM Sans'},color:'#8a96a8',callback:v=>v+'%'},
+        grid:{display:false},
+        border:{display:false}
+      }
+    }
+  }
+});
+
+// NEW PACKAGE CLIENTS
+new Chart(document.getElementById('packageChart'),{
+  type:'bar',
+  data:{
+    labels:MONTHS,
+    datasets:[{data:[184,144,117,143,149],backgroundColor:TEAL,borderRadius:5,borderSkipped:false}]
+  },
+  options:{
+    ...base,
+    plugins:{...base.plugins,tooltip:{callbacks:{label:c=>' '+c.parsed.y+' new clients'}}},
+    scales:{x:xAxis, y:yAxis()}
+  }
+});
+
+// EVAL CALLS
+new Chart(document.getElementById('evalChart'),{
+  type:'line',
+  data:{
+    labels:MONTHS,
+    datasets:[{
+      data:[612,354,368,386,321],
+      borderColor:TEAL,
+      backgroundColor:'rgba(42,127,120,0.07)',
+      borderWidth:2.5,
+      pointBackgroundColor:TEAL,
+      pointBorderColor:'#fff',
+      pointBorderWidth:2,
+      pointRadius:7,
+      pointHoverRadius:9,
+      tension:0.35,
+      fill:true
+    }]
+  },
+  options:{
+    ...base,
+    plugins:{...base.plugins,tooltip:{callbacks:{label:c=>' '+c.parsed.y+' calls'}}},
+    scales:{x:xAxis, y:yAxis()}
+  }
+});
+</script>
+</body>
+</html>
